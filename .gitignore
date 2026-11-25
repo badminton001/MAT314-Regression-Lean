@@ -1,0 +1,18 @@
+# Lean / Lake
+.lake/
+lake-packages/
+*.olean
+*.ilean
+*.trace
+*.ir
+*.c
+*.hash
+*.server
+*.private
+*.setup.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

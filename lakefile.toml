@@ -1,0 +1,12 @@
+name = "mat314"
+version = "0.1.0"
+packagesDir = "D:/lean4/packages"
+defaultTargets = ["Mat314"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Mat314"
