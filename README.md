@@ -18,16 +18,19 @@ lake env lean Mat314\Ch02\Anova.lean    # 单文件检查
 Mat314.lean                 汇总 import
 Mat314/
 ├── Basic.lean              均值、校正平方和、最小二乘估计量、拟合值、残差、求和恒等式
-└── Ch02/
-    ├── LeastSquares.lean   准则函数、正规方程、配方、最小点唯一性
-    ├── Residuals.lean      残差的正交性
-    ├── Anova.lean          平方和分解、SS_R = β̂₁Sₓᵧ、R²
-    ├── FTest.lean          t₀² = F₀
-    ├── NoIntercept.lean    过原点回归
-    ├── Correlation.lean    相关系数
-    ├── Moments.lean        无偏性、方差、协方差、Gauss–Markov
-    ├── MaxLikelihood.lean  对数似然的一阶条件
-    └── SigmaSq.lean        残差均方的无偏性
+├── Ch02/
+│   ├── LeastSquares.lean   准则函数、正规方程、配方、最小点唯一性
+│   ├── Residuals.lean      残差的正交性
+│   ├── Anova.lean          平方和分解、SS_R = β̂₁Sₓᵧ、R²
+│   ├── FTest.lean          t₀² = F₀
+│   ├── NoIntercept.lean    过原点回归
+│   ├── Correlation.lean    相关系数
+│   ├── Moments.lean        无偏性、方差、协方差、Gauss–Markov
+│   ├── MaxLikelihood.lean  对数似然的一阶条件
+│   └── SigmaSq.lean        残差均方的无偏性
+└── Ch03/
+    ├── Matrix.lean         矩阵形式的估计量、帽子矩阵、平方和分解
+    └── Moments.lean        无偏性、协方差矩阵
 ```
 
 ## Chapter 2 · 简单线性回归
@@ -77,4 +80,36 @@ Mat314/
 | `E_MSRes` | `E[MS_Res] = σ²` | SigmaSq |
 | `E_mle_sigma2` | `E[σ̂²] = (n-2)/n · σ²` | SigmaSq |
 
-78 条定理与引理，`lake build` 通过，无 `sorry`。
+## Chapter 3 · 多元线性回归
+
+| 定理 | 内容 | 文件 |
+|---|---|---|
+| `SSE` | 准则函数 `(y - Xβ)′(y - Xβ)` | Matrix |
+| `betaHat` | `β̂ = (X′X)⁻¹X′y` | Matrix |
+| `fittedVec / residVec` | `ŷ = Xβ̂`、`e = y - ŷ` | Matrix |
+| `hatMat / residMat` | `H = X(X′X)⁻¹X′`、`M = I - H` | Matrix |
+| `normal_equation` | `X′Xβ̂ = X′y` | Matrix |
+| `fitted_eq_hatMat` | `ŷ = Hy` | Matrix |
+| `resid_eq_residMat` | `e = My` | Matrix |
+| `transpose_mulVec_resid` | `X′e = 0` | Matrix |
+| `hatMat_transpose` | `H′ = H` | Matrix |
+| `hatMat_mul_self` | `H² = H` | Matrix |
+| `residMat_mul_self` | `M² = M` | Matrix |
+| `residMat_mul_hatMat` | `MH = 0` | Matrix |
+| `hatMat_trace` | `tr H = p` | Matrix |
+| `residMat_trace` | `tr M = n - p` | Matrix |
+| `hatMat_diag` | `hᵢᵢ = xᵢ′(X′X)⁻¹xᵢ` | Matrix |
+| `residVec_dot_fitted` | `e′ŷ = 0` | Matrix |
+| `SSE_betaHat` | `SS_Res = y′y - β̂′X′y` | Matrix |
+| `residVec_dot_y` | `e′y = e′e` | Matrix |
+| `SSE_decomp` | `S(β) = S(β̂) + ‖X(β - β̂)‖²` | Matrix |
+| `SSE_min` | `β̂` 使残差平方和最小 | Matrix |
+| `SSE_eq_iff` | 最小点唯一（拟合值相同） | Matrix |
+| `sum_coef_mul_mean` | `∑ₖ cⱼₖ(Xβ)ₖ = βⱼ` | Moments |
+| `sum_coef_mul` | `∑ₖ cⱼₖcₗₖ = ((X′X)⁻¹)ⱼₗ` | Moments |
+| `covariance_linComb` | 两个线性组合的协方差 | Moments |
+| `E_betaHat` | `E[β̂ⱼ] = βⱼ` | Moments |
+| `Cov_betaHat` | `Cov[β̂ⱼ, β̂ₗ] = σ²((X′X)⁻¹)ⱼₗ` | Moments |
+| `Var_betaHat` | `Var[β̂ⱼ] = σ²((X′X)⁻¹)ⱼⱼ` | Moments |
+
+106 条定理与引理，`lake build` 通过，无 `sorry`。
