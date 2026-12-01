@@ -10,6 +10,10 @@ import Mat314.Ch02.MaxLikelihood
 import Mat314.Ch02.SigmaSq
 import Mat314.Ch03.Matrix
 import Mat314.Ch03.Moments
+import Mat314.Ch04.Residuals
+import Mat314.Ch04.Press
+import Mat314.Ch05.Transform
+import Mat314.Ch05.Weighted
 
 /-!
 # MAT314 回归分析的形式化

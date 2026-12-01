@@ -28,9 +28,15 @@ Mat314/
 │   ├── Moments.lean        无偏性、方差、协方差、Gauss–Markov
 │   ├── MaxLikelihood.lean  对数似然的一阶条件
 │   └── SigmaSq.lean        残差均方的无偏性
-└── Ch03/
-    ├── Matrix.lean         矩阵形式的估计量、帽子矩阵、平方和分解
-    └── Moments.lean        无偏性、协方差矩阵
+├── Ch03/
+│   ├── Matrix.lean         矩阵形式的估计量、帽子矩阵、平方和分解
+│   └── Moments.lean        无偏性、协方差矩阵
+├── Ch04/
+│   ├── Residuals.lean      残差的均值、方差、协方差、残差不独立
+│   └── Press.lean          杠杆值范围、PRESS 残差、PRESS 统计量
+└── Ch05/
+    ├── Transform.lean      可线性化函数、Box–Cox 变换与似然
+    └── Weighted.lean       广义/加权最小二乘、加权残差平方和
 ```
 
 ## Chapter 2 · 简单线性回归
@@ -112,4 +118,52 @@ Mat314/
 | `Cov_betaHat` | `Cov[β̂ⱼ, β̂ₗ] = σ²((X′X)⁻¹)ⱼₗ` | Moments |
 | `Var_betaHat` | `Var[β̂ⱼ] = σ²((X′X)⁻¹)ⱼⱼ` | Moments |
 
-106 条定理与引理，`lake build` 通过，无 `sorry`。
+## Chapter 4 · 模型适合性诊断
+
+| 定理 | 内容 | 文件 |
+|---|---|---|
+| `residMat_transpose` | `M′ = M` | Residuals |
+| `hatMat_mul_X / residMat_mul_X` | `HX = X`、`MX = 0` | Residuals |
+| `resid_sum_eq_zero` | 含截距时 `∑eᵢ = 0` | Residuals |
+| `residMatRV` | 残差 `eᵢ` 视为观测的线性组合 | Residuals |
+| `E_resid` | `E[eᵢ] = 0` | Residuals |
+| `Cov_resid` | `Cov[eᵢ, eⱼ] = σ²Mᵢⱼ` | Residuals |
+| `Var_resid` | `Var[eᵢ] = σ²(1 - hᵢᵢ)` | Residuals |
+| `Cov_resid_ne` | `Cov[eᵢ, eⱼ] = -σ²hᵢⱼ`（`i ≠ j`） | Residuals |
+| `not_indepFun_resid` | 残差之间不独立 | Residuals |
+| `SSE_eq_sum_sq` | `SS_Res = ∑eᵢ²` | Residuals |
+| `integral_sq_residMatRV` | `E[eᵢ²] = σ²(1 - hᵢᵢ)` | Residuals |
+| `E_SSE` | `E[SS_Res] = (n - p)σ²` | Residuals |
+| `E_MSRes'` | `E[MS_Res] = σ²` | Residuals |
+| `hatMat_diag_eq_sum_sq` | `hᵢᵢ = ∑ₖhᵢₖ²` | Press |
+| `hatMat_diag_nonneg / hatMat_diag_le_one` | `0 ≤ hᵢᵢ ≤ 1` | Press |
+| `pressResid` | PRESS 残差 `e₍ᵢ₎ = eᵢ/(1 - hᵢᵢ)` | Press |
+| `PRESS` | `∑e₍ᵢ₎²` | Press |
+| `Var_pressResid` | `Var[e₍ᵢ₎] = σ²/(1 - hᵢᵢ)` | Press |
+| `pressResid_std_sq` | 标准化 PRESS 残差的平方 | Press |
+| `SSRes_le_PRESS` | `SS_Res ≤ PRESS` | Press |
+| `R2pred / R2fit` | `1 - PRESS/SS_T`、`1 - SS_Res/SS_T` | Press |
+| `R2pred_le_R2fit` | `R²_pred ≤ R²` | Press |
+
+## Chapter 5 · 变换与加权
+
+| 定理 | 内容 | 文件 |
+|---|---|---|
+| `log_log_linear` | `log(β₀x^β₁) = log β₀ + β₁log x` | Transform |
+| `log_exp_linear` | `log(β₀e^{β₁x}) = log β₀ + β₁x` | Transform |
+| `reciprocal_linear` | `1/(x/(β₀x - β₁)) = β₀ - β₁/x` | Transform |
+| `boxCox` | Box–Cox 变换 `(y^λ - 1)/(λẏ^{λ-1})` | Transform |
+| `boxCox_affine` | 它只是 `y^λ` 的仿射变换（尺度 + 平移） | Transform |
+| `boxCox_tendsto` | `λ → 0` 时 `(y^λ - 1)/λ → ln y` | Transform |
+| `boxCoxLogLik / boxCoxLogLik_le_iff` | `L(λ) = -(n/2)ln SS_Res`，`max L ⟺ min SS_Res` | Transform |
+| `wlsBeta` | `β̂ = (X′WX)⁻¹X′Wy` | Weighted |
+| `gram_mul / gram_vec` | `(DX)′(DX) = X′(D′D)X` | Weighted |
+| `wlsBeta_eq_betaHat` | `D′D = W` 时，WLS = 缩放后的 OLS | Weighted |
+| `wlsBeta_one` | `W = I` 时退化为 OLS | Weighted |
+| `wls_normal_equation` | `(X′WX)β̂ = X′Wy` | Weighted |
+| `wSSE` | `∑ᵢwᵢ(yᵢ - (Xβ)ᵢ)²` | Weighted |
+| `wSSE_eq_sse` | `wᵢ = dᵢ²` 时等于按行缩放后的 `SS_Res` | Weighted |
+| `wSSE_min` | `wlsBeta` 最小化加权残差平方和 | Weighted |
+| `diagonal_mulVec_apply` | 对角矩阵乘向量：逐元素相乘 | Weighted |
+
+144 条定理与引理，`lake build` 通过，无 `sorry`。
