@@ -14,6 +14,8 @@ import Mat314.Ch04.Residuals
 import Mat314.Ch04.Press
 import Mat314.Ch05.Transform
 import Mat314.Ch05.Weighted
+import Mat314.Ch08.Indicator
+import Mat314.Ch08.Anova
 
 /-!
 # MAT314 回归分析的形式化

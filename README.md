@@ -34,9 +34,12 @@ Mat314/
 ├── Ch04/
 │   ├── Residuals.lean      残差的均值、方差、协方差、残差不独立
 │   └── Press.lean          杠杆值范围、PRESS 残差、PRESS 统计量
-└── Ch05/
-    ├── Transform.lean      可线性化函数、Box–Cox 变换与似然
-    └── Weighted.lean       广义/加权最小二乘、加权残差平方和
+├── Ch05/
+│   ├── Transform.lean      可线性化函数、Box–Cox 变换与似然
+│   └── Weighted.lean       广义/加权最小二乘、加权残差平方和
+└── Ch08/
+    ├── Indicator.lean      指示变量编码、交互模型、分配编码
+    └── Anova.lean          方差分析的回归提法、设计矩阵满秩
 ```
 
 ## Chapter 2 · 简单线性回归
@@ -166,4 +169,26 @@ Mat314/
 | `wSSE_min` | `wlsBeta` 最小化加权残差平方和 | Weighted |
 | `diagonal_mulVec_apply` | 对角矩阵乘向量：逐元素相乘 | Weighted |
 
-144 条定理与引理，`lake build` 通过，无 `sorry`。
+## Chapter 8 · 指示变量
+
+| 定理 | 内容 | 文件 |
+|---|---|---|
+| `addModel2_table` | 两水平加法模型：两条平行线 | Indicator |
+| `addModel2_parallel` | 每个水平的斜率都是 `β₁` | Indicator |
+| `addModel2_diff` | `β₂` 是控制 `x₁` 后两水平的均值差 | Indicator |
+| `addModel3_table` | 三水平加法模型，`A` 为参照水平 | Indicator |
+| `addModel3_diff_free` | 指示变量不施加度量：任意水平差都可由参数实现 | Indicator |
+| `interModel2_table` | 交互模型：截距与斜率都随水平变 | Indicator |
+| `interModel2_identical_iff` | 两条线重合 ⟺ `β₂ = β₃ = 0` | Indicator |
+| `interModel2_parallel_iff` | 两条线平行 ⟺ `β₃ = 0` | Indicator |
+| `addModel2f_table` | 两个定性因子：四种组合，四条平行线 | Indicator |
+| `interModel2fs_table` | 两个因子各自与 `x₁` 交互 | Indicator |
+| `interModel2fi_table` | 加 `β₆x₂x₃`：`β₆` 落在截距上 | Indicator |
+| `allocModel_table` | 分配编码：截距随编码线性增长 | Indicator |
+| `allocModel_equal_spacing` | 相邻水平差恒为 `β₂`（等距约束） | Indicator |
+| `anova_means_eq_iff` | `μ₁ = μ₂ = μ₃ ⟺ β₁ = β₂ = 0` | Anova |
+| `anova_reparam` | 三个均值唯一确定三个回归参数 | Anova |
+| `anovaX_gram` | `X′X = [[9,3,3],[3,3,0],[3,0,3]]` | Anova |
+| `anovaX_fullRank` | 设计矩阵满秩，`β̂` 有定义 | Anova |
+
+161 条定理与引理，`lake build` 通过，无 `sorry`。
