@@ -18,9 +18,7 @@ import Mat314.Ch08.Indicator
 import Mat314.Ch08.Anova
 
 /-!
-# MAT314 回归分析的形式化
+# MAT314 回归分析形式化
 
-每一章一个子目录，`Mat314.Basic` 放跨章共用的定义。
-
-各章定理一览见 `README.md`。
+按章节组织为子模块，`Mat314.Basic` 包含跨章共用的定义与求和恒等式。各章结果一览见 `README.md`。
 -/
