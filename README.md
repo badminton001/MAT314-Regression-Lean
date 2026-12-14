@@ -5,9 +5,13 @@ MAT314 回归分析的 Lean 4 形式化。
 ## 构建
 
 ```bash
-lake build                          # 全量构建
-lake env lean Mat314/Ch02/Anova.lean # 单文件检查
+lake build                             # 全量构建
+./check.sh Mat314/Ch02/Anova.lean      # 单文件检查（秒级）
 ```
+
+> 本机 Lake 5.0 下 `lake env` 不再注入 `LEAN_PATH`，`lake env lean foo.lean` 会报
+> `unknown module prefix`。`check.sh` 手动拼接项目与各依赖包的 `lib/lean` 路径后再调用
+> `lean`，等价于旧版的单文件检查。
 
 ## 结构
 
@@ -34,9 +38,11 @@ Mat314/
 ├── Ch05/
 │   ├── Transform.lean      可线性化函数、Box–Cox 变换与剖面对数似然
 │   └── Weighted.lean       广义/加权最小二乘与加权残差平方和
-└── Ch08/
-    ├── Indicator.lean      指示变量编码、交互模型与分配编码
-    └── Anova.lean          方差分析的回归提法与设计矩阵满列秩性
+├── Ch08/
+│   ├── Indicator.lean      指示变量编码、交互模型与分配编码
+│   └── Anova.lean          方差分析的回归提法与设计矩阵满列秩性
+└── Ch09/
+    └── Collinearity.lean   单位长度标准化、相关矩阵的逆、方差膨胀因子
 ```
 
 ## Chapter 2 · 简单线性回归
@@ -186,3 +192,26 @@ Mat314/
 | `anova_reparam` | 三个水平均值唯一确定三个回归参数 | Anova |
 | `anovaX_gram` | `X′X = [[9, 3, 3], [3, 3, 0], [3, 0, 3]]` | Anova |
 | `anovaX_fullRank` | 设计矩阵满列秩，`X′X` 可逆 | Anova |
+
+## Chapter 9 · 多重共线性
+
+| 名称 | 内容 | 文件 |
+|---|---|---|
+| `wScale` | 单位长度标准化 `wᵢ = (xᵢ - x̄)/√Sₓₓ` | Collinearity |
+| `sum_wScale` | 标准化回归量均值为零 | Collinearity |
+| `sum_wScale_sq` | 标准化回归量长度为 1 | Collinearity |
+| `sum_wScale_mul` | 两个标准化回归量的内积等于其样本相关系数 | Collinearity |
+| `r_self` | `r(x, x) = 1` | Collinearity |
+| `wMat` | 逐列标准化的设计矩阵 `W` | Collinearity |
+| `gram_wMat` | `(W′W)ⱼₗ` 是第 `j`、`l` 列的样本相关系数 | Collinearity |
+| `gram_wMat_diag` | `W′W` 的对角元全为 1 | Collinearity |
+| `corrMat2` | 两回归量的相关矩阵 `[[1, r], [r, 1]]` | Collinearity |
+| `det_corrMat2` | 相关矩阵行列式 `1 - r²` | Collinearity |
+| `inv_corrMat2` | `(1 - r²)⁻¹ • [[1, -r], [-r, 1]]` | Collinearity |
+| `corrMat2_inv_diag` | 逆的对角元 `1/(1 - r²)` | Collinearity |
+| `var_corrMat2` | `σ²((W′W)⁻¹)ⱼⱼ = σ²/(1 - r²)` | Collinearity |
+| `Var_betaHat_two` | 两回归量时 `Var[β̂ⱼ]` 按 `1/(1 - r²)` 放大 | Collinearity |
+| `vif` | 方差膨胀因子 `1/(1 - R²)` | Collinearity |
+| `one_le_vif` | `0 ≤ R² < 1` 时 `VIF ≥ 1` | Collinearity |
+| `vif_mono` | `VIF` 随 `R²` 单调递增 | Collinearity |
+| `vif_eq_inv_diag` | `VIF` 与 `(W′W)⁻¹` 的对角元一致 | Collinearity |
