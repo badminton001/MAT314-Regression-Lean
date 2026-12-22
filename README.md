@@ -41,8 +41,11 @@ Mat314/
 ├── Ch08/
 │   ├── Indicator.lean      指示变量编码、交互模型与分配编码
 │   └── Anova.lean          方差分析的回归提法与设计矩阵满列秩性
-└── Ch09/
-    └── Collinearity.lean   单位长度标准化、相关矩阵的逆、方差膨胀因子
+├── Ch09/
+│   └── Collinearity.lean   单位长度标准化、相关矩阵的逆、方差膨胀因子
+└── Ch10/
+    ├── Subset.lean         子模型、偏差与均方误差、残差平方和的期望、预测
+    └── Criteria.lean       判定系数、调整 R²、MS_Res、Mallows C_p、AIC 与 BIC
 ```
 
 ## Chapter 2 · 简单线性回归
@@ -215,3 +218,35 @@ Mat314/
 | `one_le_vif` | `0 ≤ R² < 1` 时 `VIF ≥ 1` | Collinearity |
 | `vif_mono` | `VIF` 随 `R²` 单调递增 | Collinearity |
 | `vif_eq_inv_diag` | `VIF` 与 `(W′W)⁻¹` 的对角元一致 | Collinearity |
+
+## Chapter 10 · 变量选择与模型建立
+
+| 名称 | 内容 | 文件 |
+|---|---|---|
+| `SubsetModel` | 子模型：均值 `X_pβ_p + X_rβ_r`、同方差 `σ²`、观测独立 | Subset |
+| `biasMat` | 偏差算子 `A = (X_p′X_p)⁻¹X_p′X_r` | Subset |
+| `biasSS` | 平方偏差 `β_r′X_r′M_pX_rβ_r` | Subset |
+| `coef_mul_mean_sub` | `(X_p′X_p)⁻¹X_p′(X_pβ_p + X_rβ_r) = β_p + Aβ_r` | Subset |
+| `biasSS_eq_norm` | 平方偏差等于残差化后的范数平方 | Subset |
+| `biasSS_nonneg` | `β_r′X_r′M_pX_rβ_r ≥ 0` | Subset |
+| `integral_linComb_sub` / `variance_linComb_sub` | 子模型下线性组合的期望与方差 `σ²∑ᵢ cᵢ²` | Subset |
+| `E_betaHat_sub` | `E[β̂_p] = β_p + Aβ_r` | Subset |
+| `E_betaHat_sub_eq` / `E_betaHat_sub_orth` | `β_r = 0` 或 `X_p′X_r = 0` 时 `β̂_p` 无偏 | Subset |
+| `Cov_betaHat_sub` / `Var_betaHat_sub` | `Cov[β̂_p] = σ²(X_p′X_p)⁻¹` | Subset |
+| `mse_betaHat_sub` | `E[(β̂_p - β_p)(β̂_p - β_p)′] = σ²(X_p′X_p)⁻¹ + Aβ_rβ_r′A′` | Subset |
+| `E_SSE_sub` | `E[SS_Res] = β_r′X_r′M_pX_rβ_r + (n - p)σ²` | Subset |
+| `E_sigmaHatSq_sub` / `le_E_sigmaHatSq_sub` | `E[σ̂²] = σ² + β_r′X_r′M_pX_rβ_r/(n - p) ≥ σ²` | Subset |
+| `predRV` / `E_pred_sub` / `pred_bias_sub` | 预测值 `ŷ = x_p′β̂_p`，偏差 `x_p′Aβ_r - x_r′β_r` | Subset |
+| `Var_pred_sub` | `Var[ŷ] = σ²x_p′(X_p′X_p)⁻¹x_p` | Subset |
+| `predMSE_eq` | `MSE(ŷ) = Var[ŷ] + σ² + 偏差²` | Subset |
+| `SSResSub` / `msResSub` / `R2sub` | 子模型残差平方和、残差均方、判定系数 `R²_p` | Criteria |
+| `adjR2` / `one_sub_adjR2` | 调整判定系数，`1 - R²_Adj,p = (n - 1)MS_Res/SS_T` | Criteria |
+| `adjR2_le_iff_msResSub_ge` | 调整 `R²` 与 `MS_Res` 两个准则等价 | Criteria |
+| `adjR2_le_R2` | `R²_Adj,p ≤ R²_p` | Criteria |
+| `card_submodels` | 保留 `m` 个回归量的子模型共 `C(k, m)` 个 | Criteria |
+| `mallowsCp` / `mallowsCp_eq_of_bias_zero` | `C_p = SS_Res/MS_Res(全模型) - n + 2p`，无偏时 `C_p = p` | Criteria |
+| `E_gammaP` | 以真值 `σ²` 代入时 `E[C_p] = p + β_r′X_r′M_pX_rβ_r/σ²` | Criteria |
+| `normalLogLik` / `neg_two_normalLogLik_mle` | `-2ℓ(σ̂²) = n ln(2π) + n ln(SS_Res/n) + n` | Criteria |
+| `aic` / `aic_eq_neg_two_logLik` | `AIC = n ln(SS_Res/n) + 2p`，与 `-2ℓ(σ̂²) + 2p` 只差常数 | Criteria |
+| `bic` / `bic_eq_neg_two_logLik` / `bic_eq_aic` | `BIC = n ln(SS_Res/n) + p ln n = AIC + p(ln n - 2)` | Criteria |
+| `aic_lt_aic` / `bic_lt_bic` | 同一 `SS_Res` 下参数越多，AIC、BIC 越大 | Criteria |

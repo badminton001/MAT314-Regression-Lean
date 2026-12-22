@@ -17,6 +17,8 @@ import Mat314.Ch05.Weighted
 import Mat314.Ch08.Indicator
 import Mat314.Ch08.Anova
 import Mat314.Ch09.Collinearity
+import Mat314.Ch10.Subset
+import Mat314.Ch10.Criteria
 
 /-!
 # MAT314 回归分析形式化
