@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# 单文件检查脚本（lake env 在本机失效，手动拼 LEAN_PATH）
-# 用法: ./check.sh Mat314/Ch09/Collinearity.lean
+# 单文件类型检查：./check.sh Mat314/Ch02/Anova.lean
 set -u
-PROJ="D:/lean4/projects/mat314-regression-lean"
-LP="$PROJ/.lake/build/lib/lean;D:/lean4/packages/mathlib/.lake/build/lib/lean"
+PROJ="$(cd "$(dirname "$0")" && (pwd -W 2>/dev/null || pwd))"
+PKGS="$(sed -n 's/^packagesDir = "\(.*\)"/\1/p' "$PROJ/lakefile.toml" | tr -d '\r')"
+LP="$PROJ/.lake/build/lib/lean;$PKGS/mathlib/.lake/build/lib/lean"
 for d in plausible LeanSearchClient Qq aesop batteries importGraph proofwidgets Cli; do
-  LP="$LP;D:/lean4/packages/$d/.lake/build/lib/lean"
+  LP="$LP;$PKGS/$d/.lake/build/lib/lean"
 done
 export LEAN_PATH="$LP"
 cd "$PROJ" || exit 1

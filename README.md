@@ -5,13 +5,9 @@ MAT314 回归分析的 Lean 4 形式化。
 ## 构建
 
 ```bash
-lake build                             # 全量构建
-./check.sh Mat314/Ch02/Anova.lean      # 单文件检查（秒级）
+lake build                           # 全量构建
+./check.sh Mat314/Ch02/Anova.lean    # 单文件检查
 ```
-
-> 本机 Lake 5.0 下 `lake env` 不再注入 `LEAN_PATH`，`lake env lean foo.lean` 会报
-> `unknown module prefix`。`check.sh` 手动拼接项目与各依赖包的 `lib/lean` 路径后再调用
-> `lean`，等价于旧版的单文件检查。
 
 ## 结构
 
@@ -200,23 +196,22 @@ Mat314/
 
 | 名称 | 内容 | 文件 |
 |---|---|---|
-| `wScale` | 单位长度标准化 `wᵢ = (xᵢ - x̄)/√Sₓₓ` | Collinearity |
-| `sum_wScale` | 标准化回归量均值为零 | Collinearity |
-| `sum_wScale_sq` | 标准化回归量长度为 1 | Collinearity |
+| `wScale` | 单位长度标准化 `wᵢ = (xᵢ - x̄) / √Sₓₓ` | Collinearity |
+| `sum_wScale` | 标准化回归量均值为零：`∑ᵢ wᵢ = 0` | Collinearity |
+| `sum_wScale_sq` | 标准化回归量长度为 `1`：`∑ᵢ wᵢ² = 1` | Collinearity |
 | `sum_wScale_mul` | 两个标准化回归量的内积等于其样本相关系数 | Collinearity |
 | `r_self` | `r(x, x) = 1` | Collinearity |
 | `wMat` | 逐列标准化的设计矩阵 `W` | Collinearity |
-| `gram_wMat` | `(W′W)ⱼₗ` 是第 `j`、`l` 列的样本相关系数 | Collinearity |
-| `gram_wMat_diag` | `W′W` 的对角元全为 1 | Collinearity |
+| `gram_wMat` | `(W′W)ⱼₗ` 为第 `j`、`l` 列的样本相关系数 | Collinearity |
+| `gram_wMat_diag` | `W′W` 的对角元全为 `1` | Collinearity |
 | `corrMat2` | 两回归量的相关矩阵 `[[1, r], [r, 1]]` | Collinearity |
 | `det_corrMat2` | 相关矩阵行列式 `1 - r²` | Collinearity |
 | `inv_corrMat2` | `(1 - r²)⁻¹ • [[1, -r], [-r, 1]]` | Collinearity |
-| `corrMat2_inv_diag` | 逆的对角元 `1/(1 - r²)` | Collinearity |
-| `var_corrMat2` | `σ²((W′W)⁻¹)ⱼⱼ = σ²/(1 - r²)` | Collinearity |
-| `Var_betaHat_two` | 两回归量时 `Var[β̂ⱼ]` 按 `1/(1 - r²)` 放大 | Collinearity |
-| `vif` | 方差膨胀因子 `1/(1 - R²)` | Collinearity |
+| `corrMat2_inv_diag` | 逆的对角元 `1 / (1 - r²)` | Collinearity |
+| `Var_betaHat_two` | 两回归量时 `Var[β̂ⱼ] = σ² / (1 - r²)` | Collinearity |
+| `vif` | 方差膨胀因子 `1 / (1 - R²)` | Collinearity |
 | `one_le_vif` | `0 ≤ R² < 1` 时 `VIF ≥ 1` | Collinearity |
-| `vif_mono` | `VIF` 随 `R²` 单调递增 | Collinearity |
+| `vif_mono` | `VIF` 在 `R² < 1` 上单调递增 | Collinearity |
 | `vif_eq_inv_diag` | `VIF` 与 `(W′W)⁻¹` 的对角元一致 | Collinearity |
 
 ## Chapter 10 · 变量选择与模型建立
@@ -235,18 +230,18 @@ Mat314/
 | `Cov_betaHat_sub` / `Var_betaHat_sub` | `Cov[β̂_p] = σ²(X_p′X_p)⁻¹` | Subset |
 | `mse_betaHat_sub` | `E[(β̂_p - β_p)(β̂_p - β_p)′] = σ²(X_p′X_p)⁻¹ + Aβ_rβ_r′A′` | Subset |
 | `E_SSE_sub` | `E[SS_Res] = β_r′X_r′M_pX_rβ_r + (n - p)σ²` | Subset |
-| `E_sigmaHatSq_sub` / `le_E_sigmaHatSq_sub` | `E[σ̂²] = σ² + β_r′X_r′M_pX_rβ_r/(n - p) ≥ σ²` | Subset |
+| `E_sigmaHatSq_sub` / `le_E_sigmaHatSq_sub` | `E[σ̂²] = σ² + β_r′X_r′M_pX_rβ_r / (n - p) ≥ σ²` | Subset |
 | `predRV` / `E_pred_sub` / `pred_bias_sub` | 预测值 `ŷ = x_p′β̂_p`，偏差 `x_p′Aβ_r - x_r′β_r` | Subset |
 | `Var_pred_sub` | `Var[ŷ] = σ²x_p′(X_p′X_p)⁻¹x_p` | Subset |
 | `predMSE_eq` | `MSE(ŷ) = Var[ŷ] + σ² + 偏差²` | Subset |
 | `SSResSub` / `msResSub` / `R2sub` | 子模型残差平方和、残差均方、判定系数 `R²_p` | Criteria |
-| `adjR2` / `one_sub_adjR2` | 调整判定系数，`1 - R²_Adj,p = (n - 1)MS_Res/SS_T` | Criteria |
-| `adjR2_le_iff_msResSub_ge` | 调整 `R²` 与 `MS_Res` 两个准则等价 | Criteria |
+| `adjR2` / `one_sub_adjR2` | 调整判定系数，`1 - R²_Adj,p = (n - 1)MS_Res / SS_T` | Criteria |
+| `adjR2_le_iff_msResSub_ge` | 调整 `R²` 与 `MS_Res` 准则等价 | Criteria |
 | `adjR2_le_R2` | `R²_Adj,p ≤ R²_p` | Criteria |
-| `card_submodels` | 保留 `m` 个回归量的子模型共 `C(k, m)` 个 | Criteria |
-| `mallowsCp` / `mallowsCp_eq_of_bias_zero` | `C_p = SS_Res/MS_Res(全模型) - n + 2p`，无偏时 `C_p = p` | Criteria |
-| `E_gammaP` | 以真值 `σ²` 代入时 `E[C_p] = p + β_r′X_r′M_pX_rβ_r/σ²` | Criteria |
-| `normalLogLik` / `neg_two_normalLogLik_mle` | `-2ℓ(σ̂²) = n ln(2π) + n ln(SS_Res/n) + n` | Criteria |
-| `aic` / `aic_eq_neg_two_logLik` | `AIC = n ln(SS_Res/n) + 2p`，与 `-2ℓ(σ̂²) + 2p` 只差常数 | Criteria |
-| `bic` / `bic_eq_neg_two_logLik` / `bic_eq_aic` | `BIC = n ln(SS_Res/n) + p ln n = AIC + p(ln n - 2)` | Criteria |
+| `card_submodels` | 保留 `m` 个回归量的子模型总数 `C(k, m)` | Criteria |
+| `mallowsCp` / `mallowsCp_eq_of_bias_zero` | `C_p = SS_Res / MS_Res(全模型) - n + 2p`，无偏时 `C_p = p` | Criteria |
+| `E_gammaP` | `E[Γ_p] = p + β_r′X_r′M_pX_rβ_r / σ²` | Criteria |
+| `normalLogLik` / `neg_two_normalLogLik_mle` | `-2ℓ(σ̂²) = n ln(2π) + n ln(SS_Res / n) + n` | Criteria |
+| `aic` / `aic_eq_neg_two_logLik` | `AIC = n ln(SS_Res / n) + 2p`，与 `-2ℓ(σ̂²) + 2p` 相差常数 | Criteria |
+| `bic` / `bic_eq_neg_two_logLik` / `bic_eq_aic` | `BIC = n ln(SS_Res / n) + p ln n = AIC + p(ln n - 2)` | Criteria |
 | `aic_lt_aic` / `bic_lt_bic` | 同一 `SS_Res` 下参数越多，AIC、BIC 越大 | Criteria |
