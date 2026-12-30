@@ -11,7 +11,7 @@ import Mathlib.Probability.Independence.Basic
 
 namespace Mat314
 
-open Finset MeasureTheory ProbabilityTheory
+open MeasureTheory ProbabilityTheory
 
 section Coefficients
 

@@ -13,7 +13,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 
 namespace Mat314
 
-open Filter Real
+open Filter
 open scoped Topology
 
 /-! ### 可线性化函数 -/

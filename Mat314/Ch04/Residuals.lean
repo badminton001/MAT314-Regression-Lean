@@ -9,7 +9,7 @@ import Mat314.Ch03.Moments
 
 namespace Mat314
 
-open Finset MeasureTheory ProbabilityTheory Matrix
+open MeasureTheory ProbabilityTheory Matrix
 open scoped Matrix
 
 /-! ### 残差矩阵 `M = I - H` -/

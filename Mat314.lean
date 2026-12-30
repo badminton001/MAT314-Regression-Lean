@@ -19,6 +19,8 @@ import Mat314.Ch08.Anova
 import Mat314.Ch09.Collinearity
 import Mat314.Ch10.Subset
 import Mat314.Ch10.Criteria
+import Mat314.Ch11.Validation
+import Mat314.Ch11.Duplex
 
 /-!
 # MAT314 回归分析形式化

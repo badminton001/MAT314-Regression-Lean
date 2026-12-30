@@ -9,8 +9,6 @@ import Mathlib.Data.Fin.VecNotation
 
 namespace Mat314
 
-open Finset
-
 variable {n : ℕ}
 
 /-- 无截距模型的斜率估计：`β̂₁ = ∑ᵢ xᵢyᵢ / ∑ᵢ xᵢ²`。 -/

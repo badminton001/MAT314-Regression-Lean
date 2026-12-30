@@ -8,8 +8,6 @@ import Mat314.Ch02.Residuals
 
 namespace Mat314
 
-open Finset
-
 variable {n : ℕ}
 
 /-- 平方和分解：`SS_T = SS_Res + SS_R`。 -/

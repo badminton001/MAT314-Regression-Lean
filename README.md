@@ -38,10 +38,13 @@ Mat314/
 │   ├── Indicator.lean      指示变量编码、交互模型与分配编码
 │   └── Anova.lean          方差分析的回归提法与设计矩阵满列秩性
 ├── Ch09/
-│   └── Collinearity.lean   单位长度标准化、相关矩阵的逆、方差膨胀因子
-└── Ch10/
-    ├── Subset.lean         子模型、偏差与均方误差、残差平方和的期望、预测
-    └── Criteria.lean       判定系数、调整 R²、MS_Res、Mallows C_p、AIC 与 BIC
+│   └── Collinearity.lean   单位长度标准化、相关矩阵的逆与方差膨胀因子
+├── Ch10/
+│   ├── Subset.lean         子模型、偏差与均方误差、残差平方和的期望与预测
+│   └── Criteria.lean       判定系数、调整 R²、MS_Res、Mallows C_p、AIC 与 BIC
+└── Ch11/
+    ├── Validation.lean     新数据上的预测误差统计量、期望与方差
+    └── Duplex.lean         标准化与 Cholesky 正交化、数据拆分的 Sₓₓ 界与样本量规则
 ```
 
 ## Chapter 2 · 简单线性回归
@@ -245,3 +248,29 @@ Mat314/
 | `aic` / `aic_eq_neg_two_logLik` | `AIC = n ln(SS_Res / n) + 2p`，与 `-2ℓ(σ̂²) + 2p` 相差常数 | Criteria |
 | `bic` / `bic_eq_neg_two_logLik` / `bic_eq_aic` | `BIC = n ln(SS_Res / n) + p ln n = AIC + p(ln n - 2)` | Criteria |
 | `aic_lt_aic` / `bic_lt_bic` | 同一 `SS_Res` 下参数越多，AIC、BIC 越大 | Criteria |
+
+## Chapter 11 · 回归模型的验证
+
+| 名称 | 内容 | 文件 |
+|---|---|---|
+| `avgPredErr` / `avgSqPredErr` | 平均预测误差 `(1 / m)∑ᵢ (yᵢ - ŷᵢ)`、平均平方预测误差 `(1 / m)∑ᵢ (yᵢ - ŷᵢ)²` | Validation |
+| `R2prediction` | 新数据判定系数 `1 - ∑ᵢ (yᵢ - ŷᵢ)² / SS_T` | Validation |
+| `R2prediction_le_one` | `R²_prediction ≤ 1` | Validation |
+| `R2prediction_eq_avgSqPredErr` | `R²_prediction = 1 - m·MSE_pred / SS_T` | Validation |
+| `PredDataModel` | 新观测模型：均值 `μ`、同方差 `σ²`、观测两两独立 | Validation |
+| `integral_sq_sub_const` | `E[(Y - c)²] = Var[Y] + (E[Y] - c)²` | Validation |
+| `E_avgPredErr` | `E[(1 / m)∑ᵢ (yᵢ - ŷᵢ)] = (∑ᵢ μᵢ - ∑ᵢ ŷᵢ) / m` | Validation |
+| `E_avgPredErr_eq_zero` / `E_avgPredErr_eq_zero_iff` | 预测无偏时期望为零；期望为零 `↔ ∑ᵢ μᵢ = ∑ᵢ ŷᵢ` | Validation |
+| `E_avgSqPredErr` | `E[MSE_pred] = σ² + (1 / m)∑ᵢ (μᵢ - ŷᵢ)²` | Validation |
+| `le_E_avgSqPredErr` | `σ² ≤ E[MSE_pred]` | Validation |
+| `Var_avgPredErr` | `Var[(1 / m)∑ᵢ (yᵢ - ŷᵢ)] = σ² / m` | Validation |
+| `E_MSRes_le_E_avgSqPredErr` | 估计样本的 `E[MS_Res] ≤ E[MSE_pred]` | Validation |
+| `sum_wMat` / `sum_sq_wMat` | 标准化矩阵的列均值为 `0`、列长为 `1` | Duplex |
+| `gram_orthonormalize` | `Z′Z = T′T` 且 `T` 可逆时 `(ZT⁻¹)′(ZT⁻¹) = I` | Duplex |
+| `dot_orthonormalize` | 正交化后列内积为 `δⱼₗ` | Duplex |
+| `sum_sq_orthonormalize` / `sum_mul_orthonormalize` | 正交化后每列长度为 `1`、不同列正交 | Duplex |
+| `xbarOn` / `SxxOn` | 子集上的样本均值与校正平方和 | Duplex |
+| `sum_sq_sub_xbarOn` | `∑_{i∈s} (xᵢ - c)² = Sₓₓ(s) + |s|(x̄_s - c)²` | Duplex |
+| `SxxOn_le_Sxx` | 非空子集上的校正平方和不超过全样本 | Duplex |
+| `var_split_ge` | 数据拆分使 `Var[β̂₁] = σ² / Sₓₓ` 变大 | Duplex |
+| `split_half_df` | 等分样本时 `n ≥ 2p + 25` 保证 `p + 12 ≤ n / 2` | Duplex |

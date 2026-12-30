@@ -9,8 +9,6 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 namespace Mat314
 
-open Finset
-
 variable {n : ℕ}
 
 /-! ### 基本定义 -/

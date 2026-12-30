@@ -8,8 +8,6 @@ import Mat314.Ch02.LeastSquares
 
 namespace Mat314
 
-open Finset
-
 variable {n : ℕ}
 
 /-- 拟合值与观测值之和相等：`∑ᵢ yᵢ = ∑ᵢ ŷᵢ`。 -/

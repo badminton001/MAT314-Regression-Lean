@@ -10,7 +10,7 @@ import Mat314.Ch02.Residuals
 
 namespace Mat314
 
-open Finset MeasureTheory ProbabilityTheory
+open MeasureTheory ProbabilityTheory
 
 section Definitions
 

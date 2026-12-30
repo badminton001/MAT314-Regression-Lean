@@ -9,7 +9,7 @@ import Mat314.Ch03.Matrix
 
 namespace Mat314
 
-open Finset MeasureTheory ProbabilityTheory Matrix
+open MeasureTheory ProbabilityTheory Matrix
 open scoped Matrix
 
 /-! ### 系数矩阵的代数性质 -/

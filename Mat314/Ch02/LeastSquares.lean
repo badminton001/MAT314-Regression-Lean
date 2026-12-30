@@ -11,8 +11,6 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 
 namespace Mat314
 
-open Finset
-
 variable {n : ℕ}
 
 /-- 最小二乘准则函数 `S(β₀, β₁) = ∑ᵢ (yᵢ - β₀ - β₁xᵢ)²`。 -/
